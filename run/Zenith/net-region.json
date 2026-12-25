@@ -1,0 +1,23 @@
+{
+  "fetched_at": 1798185208763,
+  "ttl": 21600,
+  "region": "ru",
+  "hosts": {
+    "files": [
+      "https://launcher.zenithdlc.org:8443",
+      "https://launcher.zenithdlc.com:8443"
+    ],
+    "nexus": [
+      "wss://api.zenithdlc.org/nexus/ws",
+      "wss://api.zenithdlc.com/nexus/ws"
+    ],
+    "api": [
+      "https://api.zenithdlc.org",
+      "https://api.zenithdlc.com"
+    ],
+    "site": [
+      "https://zenithdlc.org",
+      "https://zenithdlc.com"
+    ]
+  }
+}

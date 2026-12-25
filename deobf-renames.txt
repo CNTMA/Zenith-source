@@ -1,0 +1,68 @@
+# Semantic renames applied to the reference source tree (src/main/java)
+
+## Core types
+Illl1lIII1llIll1IllI1l1l -> Module
+I1l1IIlI1llII1lI1Ill1 -> ModuleCategory
+I1I1ll1IlIII1I1I1I -> ModuleInfo
+lII1II1lll1I1lll1llIll11I11l -> Setting
+l1lIIlIIIIl1I -> BooleanSetting
+IlIlIlIIIll1l1lIlIllII1 -> NumberSetting
+lll1IlI1111Il1lIllI1Il -> ModeSetting
+III1l1lII1llIIIl1ll1IIll1 -> ColorSetting
+Ill1IIlI11II1l -> KeybindSetting
+Il11I11I111I1I1l1Il -> ListSetting
+l1l11l1I1lI11lIl1llI -> StringSetting
+II1IIII1Il11l1IlII1I1IlI -> ButtonSetting
+IlIlIIIlI1ll1lI11 -> GroupSetting
+I1111IIl1ll1l111lIIl111lIl -> Color
+lIll1l1llIII1ll11ll1I11ll -> WardrobeItem
+l1I1IIIlII111IIlII -> WardrobeRepository
+II1lllIl1lll -> WardrobeManager
+
+## Event classes
+III1II11lllIlI1I1 -> CancellableEvent
+lIIlll1lII1lIl1IIII1II1I -> PlayerTickEvent
+Il1I1IIII1l11III11l11 -> PlayerTickEndEvent
+Ill1I11lII11111lI1II1l -> MovementPacketEvent
+lll111l1 -> PacketEvent
+lllIll11l1lll1III1llI11ll1 -> Render3DEvent
+lIIlIllI11II1I -> Render2DEvent
+l11III1IlII1l1lI111 -> KeyEvent
+ll1IIl11II -> PlayerInputEvent
+l1llI11IIll1lll1IIlIllll -> ClientTickEvent
+I11l111IlllIll -> PreRenderTickEvent
+l1I1lIlIIlI -> RenderTickEvent
+lIlIlI1lIllI111IlllllIIll -> PostRenderTickEvent
+ll1I11IIlI1I1I11lIlIl11I11Ill1 -> ChatReceiveEvent
+lIllIIl111I -> RenderScreenEvent
+ll1Ill11111I -> AttackEntityEvent
+
+## Event handlers
+337 @EventTarget methods renamed to on<EventName> (e.g. onPlayerTick, onRender3D,
+onKey, onPacket, onAttackEntity, onClientTick). Repeated handlers in one class
+get a numeric suffix (onPlayerTick2, ...).
+
+## Setting fields
+784 fields renamed from their config key, e.g. module.speed.grim72SlowTimer ->
+grim72SlowTimer, module.entityESP.targets -> targets, gui.voice.talkKey -> talkKey.
+Full list: reference/setting-field-renames.txt
+
+## Other
+- Minecraft intermediary names remapped to Yarn throughout the source.
+- Record component names restored from ObjectMethods bootstrap strings.
+- Category enum constants: COMBAT/MOVEMENT/MISC/RENDER/PLAYER/THEMES.
+- Java keyword fields: do -> doField (EntityESP), if -> ifField (Interface).
+
+## Manager classes identified by logger names
+lI1I11Ill1ll1IIIIl1lI1IIl111l1 -> StoreManager (Zenith/Store)
+Il1l1IIllII111Il111lI1I1I1l -> HookManager (Zenith/Hook)
+lI1lI1l1II1llIIlI1lIlIIIlI11I -> AutoWardenManager (Zenith/AutoWarden)
+III111I1IlIllI1II -> WardrobeShotsManager (Zenith/WardrobeShots)
+Ill1IIIlII11l1llI1 -> RenderManager (Zenith/Render)
+II1IIIII11lIIlIl1l11l -> WProf (Zenith/WProf)
+IllIIlll1lI1IIl1II11IIl1IIl1I -> EmoteManager (Zenith/Emotes)
+lllllll1lI1I11 -> VoiceManager (Zenith/Voice)
+
+
+## Additional class renames (rotation, UI, cloud, cosmetics, API, render)
+See reference/class-renames.txt for the full old -> new list (90 classes).

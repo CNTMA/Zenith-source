@@ -1,0 +1,72 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.20.2'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/zenith.accesswidener')
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings files("mappings-identity.jar")
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // Nested jar mods for the dev runtime (Fabric Loader does not read them from a resources directory)
+    modImplementation fileTree(dir: 'src/main/resources/META-INF/jars', include: ['*.jar'])
+    modImplementation fileTree(dir: 'libs/nested-all', include: ['*.jar'], exclude: ['fabric-*.jar', 'gson-*.jar'])
+}
+
+// The decompiled sources under src/main/java are kept for reading/reference only.
+// They cannot be recompiled as-is: the original mod was protected with control-flow
+// obfuscation, so decompilers produce thousands of non-compiling type-flow artifacts.
+// The runnable mod uses the original (intermediary-named) bytecode shipped in resources.
+sourceSets {
+    main {
+        java { srcDirs = [] }
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filteringCharset = 'UTF-8'
+    filesMatching('fabric.mod.json') {
+        expand version: project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
+
+publishing {
+    publications {
+        create('mavenJava', MavenPublication) {
+            from components.java
+        }
+    }
+}

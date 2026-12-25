@@ -1,0 +1,27 @@
+{
+  "stats": {
+    "minecraft:mined": {
+      "minecraft:dirt": 8,
+      "minecraft:leaf_litter": 1,
+      "minecraft:grass_block": 5
+    },
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 1955,
+      "minecraft:walk_one_cm": 440,
+      "minecraft:total_world_time": 3573,
+      "minecraft:leave_game": 1,
+      "minecraft:fly_one_cm": 1510,
+      "minecraft:play_time": 1955,
+      "minecraft:jump": 3,
+      "minecraft:time_since_death": 1955
+    },
+    "minecraft:picked_up": {
+      "minecraft:leaf_litter": 2,
+      "minecraft:dirt": 7
+    },
+    "minecraft:used": {
+      "minecraft:diamond_shovel": 13
+    }
+  },
+  "DataVersion": 4671
+}

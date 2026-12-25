@@ -1,0 +1,71 @@
+package org.mozilla.javascript.ast;
+
+public class ExpressionStatement extends AstNode {
+   private AstNode expr;
+
+   public void setHasResult() {
+      this.type = 138;
+   }
+
+   public ExpressionStatement() {
+      this.type = 137;
+   }
+
+   public ExpressionStatement(AstNode var1, boolean var2) {
+      this(var1);
+      if (var2) {
+         this.setHasResult();
+      }
+   }
+
+   public ExpressionStatement(AstNode var1) {
+      this(var1.getPosition(), var1.getLength(), var1);
+   }
+
+   public ExpressionStatement(int var1, int var2) {
+      super(var1, var2);
+      this.type = 137;
+   }
+
+   public ExpressionStatement(int var1, int var2, AstNode var3) {
+      super(var1, var2);
+      this.type = 137;
+      this.setExpression(var3);
+   }
+
+   public AstNode getExpression() {
+      return this.expr;
+   }
+
+   public void setExpression(AstNode var1) {
+      this.assertNotNull(var1);
+      this.expr = var1;
+      var1.setParent(this);
+      this.setLineno(var1.getLineno());
+   }
+
+   @Override
+   public boolean hasSideEffects() {
+      return this.type == 138 || this.expr.hasSideEffects();
+   }
+
+   @Override
+   public String toSource(int var1) {
+      StringBuilder var2 = new StringBuilder();
+      var2.append(this.expr.toSource(var1));
+      var2.append(";");
+      if (this.getInlineComment() != null) {
+         var2.append(this.getInlineComment().toSource(var1));
+      }
+
+      var2.append("\n");
+      return var2.toString();
+   }
+
+   @Override
+   public void visit(NodeVisitor var1) {
+      if (var1.visit(this)) {
+         this.expr.visit(var1);
+      }
+   }
+}
